@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>LandinPage</title>
 
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
    <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
@@ -38,7 +38,7 @@
             <img src="{{ asset('images/logo1.png') }}" alt="Logo" class="mb-3" style="width: 180px;">
             <h1>Welcome to Our Medical System</h1>
             <p>Manage patients medical records, appointments and billing efficiently</p>
-            <a href="#" class="btn btn-primary btn-lg mt-3">Login to the System</a>
+            <a href="../Auth/Login.blade.php" class="btn btn-primary btn-lg mt-3">Login to the System</a>
         </div>
     </div>
 
