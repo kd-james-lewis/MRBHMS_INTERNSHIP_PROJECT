@@ -38,7 +38,7 @@
             <img src="{{ asset('images/logo1.png') }}" alt="Logo" class="mb-3" style="width: 180px;">
             <h1>Welcome to Our Medical System</h1>
             <p>Manage patients medical records, appointments and billing efficiently</p>
-            <a href="../Auth/Login.blade.php" class="btn btn-primary btn-lg mt-3">Login to the System</a>
+            <a href="{{ route('login') }}" class="btn btn-primary btn-lg mt-3">Login to the System</a>
         </div>
     </div>
 

@@ -21,9 +21,12 @@
 <div class="login-card">
     <h2>Login</h2>
 
-    <form method="POST" action="{{ route('login.submit') }}">
-        @csrf
 
+    <img src="{{ asset('images/logo1.png') }}" alt="Logo" class="d-block mx-auto mb-3" style="width: 120px;">
+
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
+        
         <!-- Email -->
         <div class="mb-3">
             <label for="email" class="form-label">Email address</label>
