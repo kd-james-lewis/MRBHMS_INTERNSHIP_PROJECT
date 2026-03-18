@@ -1,8 +1,11 @@
  :root {
-            --primary: #007BFF; /* Custom primary color */
-            --secondary: #df922e; /* Custom secondary color */
-            --accent: rgb(33, 40, 49); /* Custom light background */
-            --white:white;
+            --primary: #3b9381; 
+            --secondary: #073f55; 
+            --accent: #2b323a; 
+            --white: white;
+            --black: black;
+            --body: #e6ebeb;
+            --dark: #313030;
         }
  /* Hero carousel height */
         .hero-carousel {
@@ -41,7 +44,7 @@
 
         .carousel-caption p {
             font-size: 1.3rem;
-            color:rgb(33, 40, 49);
+            color:var(--accent);
             font-weight: 700;
         }
 

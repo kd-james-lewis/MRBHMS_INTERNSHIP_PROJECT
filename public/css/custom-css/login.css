@@ -1,10 +1,12 @@
  :root {
-            --primary: #007BFF; /* Custom primary color */
-            --secondary: #df922e; /* Custom secondary color */
-            --accent: rgb(33, 40, 49); /* Custom light background */
-            --white:white;
+            --primary: #3b9381; 
+            --secondary: #073f55; 
+            --accent: #2b323a; 
+            --white: white;
+            --black: black;
+            --body: #e6ebeb;
+            --dark: #313030;
         }
- 
  body {
             background:radial-gradient(circle at 50% 50% , var(--primary),var(--secondary)); /* light soft background */
         }

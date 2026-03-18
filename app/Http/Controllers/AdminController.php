@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -34,4 +34,19 @@ class AdminController extends Controller
     return redirect()->back()->with('success', 'User created successfully');
 }
 
+
+
+
+
+
+
+public function showDashboard()
+{
+    return view('dashboard.admin', [
+        'totalUsers' => User::count(),
+        'totalDoctors' => User::where('role', 'doctor')->count(),
+        'totalPatients' => User::where('role', 'patient')->count(),
+        'totalNurses' => User::where('role', 'nurse')->count(),
+    ]);
+}
 }

@@ -26,6 +26,14 @@
 
     <form method="POST" action="{{ route('login') }}">
         @csrf
+
+    <!-- display error message -->
+        @if($errors->any())
+        <div class="alert alert-danger">
+        {{ $errors->first() }}
+        </div>
+        @endif
+
         
         <!-- Email -->
         <div class="mb-3">

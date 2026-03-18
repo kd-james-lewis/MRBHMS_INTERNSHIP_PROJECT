@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminController;
+
 
 Route::get('/', function () {
     return view('landingP');
@@ -18,7 +20,7 @@ Route::post('/login',[AuthController::class, 'Login']);
 // Route::post('/register', [AuthController::class, 'register']);
 
 // logout
-Route::get('/logout', [AuthController::class, 'logout']);
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //dashboard
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
@@ -60,7 +62,8 @@ Route::middleware('role:pharmacist')->get('/pharmacy/dashboard', function () {
 
 // creating a new user
 Route::middleware('role:admin')->group(function () {
-    Route::get('/admin/users/create', [AdminController::class, 'showCreateUser']);
+    Route::get('/admin/dashboard', [AdminController::class, 'showDashboard']);
+    Route::get('/admin/users/create', [AdminController::class, 'showCreateUser'])->name('admin-users-create');
     Route::post('/admin/users/create', [AdminController::class, 'createUser']);
 });
 
