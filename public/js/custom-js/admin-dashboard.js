@@ -1,11 +1,21 @@
-const toggle = document.getElementById("darkToggle")
 
-toggle.addEventListener("click",function(){
 
-document.body.classList.toggle("bg-dark")
-document.body.classList.toggle("text-light")
+document.addEventListener("DOMContentLoaded", function() {
+    const toggle = document.getElementById("themeToggle");
+    if (toggle) {
+        toggle.addEventListener("click", function() {
+            const currentTheme = document.documentElement.getAttribute("data-theme");
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", newTheme);
 
-})
+            // Change icon
+            const icon = toggle.querySelector("i");
+            if (icon) {
+                icon.className = newTheme === "dark" ? "bi bi-brightness-high" : "bi bi-moon";
+            }
+        });
+    }
+});
 
 
 
@@ -95,6 +105,13 @@ function showSection(sectionId, event) {
             showSection('dashboard');
         });
 
+        function showUpdateForm() {
+            document.getElementById('update-profile-form').style.display = 'block';
+        }
+
+        function hideUpdateForm() {
+            document.getElementById('update-profile-form').style.display = 'none';
+        }
 
 
 
@@ -109,13 +126,4 @@ function showSection(sectionId, event) {
 
 
 
-        function toggleTheme() {
-    const body = document.body;
-    const btn = document.getElementById('themeToggle');
-    body.classList.toggle('dark-mode');
-    if (body.classList.contains('dark-mode')) {
-        btn.innerHTML = '<i class="bi bi-brightness-high"></i>';
-    } else {
-        btn.innerHTML = '<i class="bi bi-moon"></i>';
-    }
-}
+

@@ -50,6 +50,9 @@
         <!-- Submit button -->
         <button type="submit" class="btn btn-primary w-100">Login</button>
     </form>
+
+
+    <H6 class="text-center mt-3">Don't have an account? <a href="#" class="text-decoration-none"><i>Contact the reception of the hospital</i></a></H6>
 </div>
 
 

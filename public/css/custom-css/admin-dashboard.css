@@ -1,93 +1,89 @@
+/* Light mode variables */
 :root {
-            --primary: #3b9381; 
-            --secondary: #073f55; 
-            --accent: #2b323a; 
-            --white: white;
-            --black: black;
-            --body: #e6ebeb;
-            --dark: #313030;
-        }
+    --primary: #3b9381;
+    --secondary: #073f55;
+    --accent: #2b323a;
+    --white: #fff;
+    --black: #000;
+    --body: #e6ebeb;
+    --background: #fff;
+    --text: #222;
+}
 
-        /* dark mode styles */
+/* Dark mode variables */
+[data-theme="dark"] {
+    /* --primary: #3b9381; */
+    --primary:#073f55;
+    /* --secondary: #073f55; */
+    /* --accent: #2b323a; */
+    --secondary:#2b323a;
+    --white: #fff;
+    --black: #000;
+    --body: #222;
+    --background: #313030;
+    --text: #f1f1f1;
+}
 
-        body,
-        .sidebar,
-        .main-content,
-        .top-bar,
-        .stats-card,
-        .card,
-        .patient-card,
-        .department-card,
-        .nav-link,
-        .nav-link.active,
-        .btn,
-        .form-control,
-        .form-select,
-        .table-responsive,
-        .card-header,
-        .badge,
-        .top-bar h5 {
-            transition: background-color 0.3s, color 0.3s;
-        }
-        body.dark-mode .top-bar h5{
-           color:var(--secondary);
-            font-size:25px;
-            font-weight:bold;
-            
-        }
-        body.dark-mode {
-            background-color: var(--dark) !important;
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .sidebar {
-            background: linear-gradient(var(--secondary),var(--accent)) !important;
-        }
-        body.dark-mode .main-content, body.dark-mode .top-bar {
-            background: var(--dark) !important;
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .stats-card {
-            background: linear-gradient(var(--secondary),var(--accent)) !important;
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .card,  body.dark-mode .patient-card, body.dark-mode .department-card {
-            background: var(--dark) !important;
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .nav-link {
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .nav-link.active {
-            background-color: var(--dark) !important;
-        }
-        body.dark-mode .btn {
-            background-color: var !important;
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .form-control, body.dark-mode .form-select {
-            background-color: var(--dark) !important;
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .table-responsive {
-            background-color: var(--dark) !important;
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .card-header {
-            background-color: var(--dark) !important;
-            color: #f1f1f1 !important;
-        }
-        body.dark-mode .badge {
-            background-color: var(--dark) !important;
-            color: #fff !important;
-        }
 
-        /* dark mode style end */
+body, [data-theme="dark"] body {
+    background: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
+.main-content, [data-theme="dark"] .main-content {
+    background: var(--body);
+    transition: background-color 0.3s, color 0.3s;
+}
+.top-bar, [data-theme="dark"] .top-bar {
+    background: var(--body);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
+.stats-card, [data-theme="dark"] .stats-card {
+    background: linear-gradient(var(--primary), var(--accent));
+    color: var(--white);
+    transition: background-color 0.3s, color 0.3s;
+}
+.btn-danger {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #fff !important;
+}
+.btn-danger:hover {
+    background-color: #a60717 !important;
+    border-color: #a80717 !important;
+    color: #fff !important;
+}
+
+.nav-link, .nav-link.active, [data-theme="dark"] .nav-link, [data-theme="dark"] .nav-link.active {
+    color: var(--white);
+    transition: background-color 0.3s, color 0.3s;
+}
+.btn, [data-theme="dark"] .btn {
+    background-color: var(--primary);
+    color: var(--white);
+    transition: background-color 0.3s, color 0.3s;
+}
+.form-control, .form-select, [data-theme="dark"] .form-control, [data-theme="dark"] .form-select {
+    background-color: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
+.table-responsive, [data-theme="dark"] .table-responsive {
+    background-color: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
+.card-header, .badge, [data-theme="dark"] .card-header, [data-theme="dark"] .badge, [data-theme="dark"] {
+    background-color: var(--background);
+    color: var(--text);
+    transition: background-color 0.3s, color 0.3s;
+}
        
         .sidebar {
             width: 280px;
             min-height: 100vh;
             background: linear-gradient( var(--primary),var(--secondary));
-          
             position: fixed;
             left: 0;
             top: 0;
@@ -178,7 +174,19 @@
         .patient-card:hover, .department-card:hover {
             transform: translateY(-5px);
         }
-
+        .save-user{
+            background-color: var(--primary);
+            color:var(--white);
+             font-weight:bold;
+             padding: 10px 20px;
+             border: none;
+             border-radius: 5px;
+             transition: background-color 0.3s ease;
+        }
+        .save-user:hover {
+            background-color: var(--secondary);
+            color:var(--white);
+        }
 
 
 

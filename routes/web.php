@@ -63,14 +63,14 @@ Route::middleware('role:pharmacist')->get('/pharmacy/dashboard', function () {
 // creating a new user
 Route::middleware('role:admin')->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'showDashboard']);
-    Route::get('/admin/users/create', [AdminController::class, 'showCreateUser'])->name('admin-users-create');
-    Route::post('/admin/users/create', [AdminController::class, 'createUser']);
+    // Route::get('/admin/users/create', [AdminController::class, 'showCreateUser'])->name('admin-users-create');
+    Route::post('/admin/users/create', [AdminController::class, 'createUser'])->name('admin-users-create');
 });
 
 
 // creating patient by receptionist
 
 Route::middleware('role:receptionist')->group(function () {
-    Route::get('/reception/patients/create', [ReceptionController::class, 'showCreatePatient']);
-    Route::post('/reception/patients/create', [ReceptionController::class, 'createPatient']);
+    // Route::get('/reception/patients/create', [ReceptionController::class, 'showCreatePatient'])->name('reception-patients-create');
+    Route::post('/reception/patients/create', [ReceptionController::class, 'createPatient'])->name('reception-patients-create');
 });
