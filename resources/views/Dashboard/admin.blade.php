@@ -14,8 +14,8 @@
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('bootstrap-icons/font/bootstrap-icons.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('css/custom-css/admin-dashboard.css') }}">
-    <script src="{{ asset('js/custom-js/admin-dashboard.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('css/custom-css/dashboard.css') }}">
+    <script src="{{ asset('js/custom-js/dashboard.js') }}"></script>
 
 
 </head>
