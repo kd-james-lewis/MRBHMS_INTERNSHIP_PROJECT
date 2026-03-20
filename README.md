@@ -58,5 +58,114 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 
-
 {{ route('admin-profile-update') }}
+
+<script>
+// Toast notification function
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : 'danger'} border-0 position-fixed start-50 translate-middle-x mt-5`;
+    toast.style.top = '-3%'; // Center vertically
+    toast.style.left = '50%'; // Center horizontally
+    toast.style.transform = 'translate(-50%, -50%)';
+    toast.style.zIndex = 9999;
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    `;
+    document.body.appendChild(toast);
+    const bsToast = new bootstrap.Toast(toast, { delay: 4000 });
+    bsToast.show();
+    toast.addEventListener('hidden.bs.toast', () => toast.remove());
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+    @if(session('success'))
+        showToast("{{ session('success') }}", 'success');
+    @endif
+    @if(session('error'))
+        showToast("{{ session('error') }}", 'danger');
+    @endif
+});
+</script>
+
+ <!--  @if ($errors->any()) 
+                                        <div class="alert alert-danger">
+                                            <ul class="mb-0">
+                                                @foreach ($errors->all() as $error)
+                                                    <li>{{ $error }}</li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
+                                    @endif
+
+                                    @if(session('success'))
+                                        <div class="alert alert-success">
+                                            {{ session('success') }}
+                                        </div>
+                                    @endif -->
+
+                                     <!-- @if(session('success'))
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif
+                    @if(session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ session('error') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif -->
+
+
+
+<!--  @if(session('success'))  
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif
+                    @if(session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ session('error') }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    @endif -->
+
+
+
+
+
+
+                    <!-- 
+
+php artisan tinker
+
+
+
+
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+User::create([
+    'first_name' => 'KUITCHOUO',
+    'last_name' => 'JAMES',
+    'date_of_birth' => '2007-10-02',
+    'gender' => 'male',
+    'phone_number' => '674958168',
+    'email' => 'james@mrbhms.com',
+    'password' => Hash::make('password'),
+    'role' => 'admin'
+]);
+
+
+
+
+james@mrbhms.com
+password
+
+
+ -->

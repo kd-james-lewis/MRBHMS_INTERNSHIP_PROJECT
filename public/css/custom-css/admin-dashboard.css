@@ -1,4 +1,4 @@
-/* Light mode variables */
+/* Light theme (default) */
 :root {
     --primary: #3b9381;
     --secondary: #073f55;
@@ -10,13 +10,10 @@
     --text: #222;
 }
 
-/* Dark mode variables */
-[data-theme="dark"] {
-    /* --primary: #3b9381; */
-    --primary:#073f55;
-    /* --secondary: #073f55; */
-    /* --accent: #2b323a; */
-    --secondary:#2b323a;
+/* Dark theme */
+.dark-mode {
+    --primary: #073f55;
+    --secondary: #2b323a;
     --white: #fff;
     --black: #000;
     --body: #222;
@@ -24,77 +21,97 @@
     --text: #f1f1f1;
 }
 
-
-body, [data-theme="dark"] body {
+/* Apply variables */
+body {
     background: var(--background);
     color: var(--text);
     transition: background-color 0.3s, color 0.3s;
 }
-.main-content, [data-theme="dark"] .main-content {
+
+.main-content {
     background: var(--body);
     transition: background-color 0.3s, color 0.3s;
 }
-.top-bar, [data-theme="dark"] .top-bar {
+
+.top-bar {
     background: var(--body);
     color: var(--text);
     transition: background-color 0.3s, color 0.3s;
 }
-.stats-card, [data-theme="dark"] .stats-card {
+
+.stats-card {
     background: linear-gradient(var(--primary), var(--accent));
     color: var(--white);
     transition: background-color 0.3s, color 0.3s;
 }
+
 .btn-danger {
     background-color: #dc3545 !important;
     border-color: #dc3545 !important;
     color: #fff !important;
 }
+
 .btn-danger:hover {
     background-color: #a60717 !important;
     border-color: #a80717 !important;
     color: #fff !important;
 }
 
-.nav-link, .nav-link.active, [data-theme="dark"] .nav-link, [data-theme="dark"] .nav-link.active {
+.nav-link, .nav-link.active {
     color: var(--white);
     transition: background-color 0.3s, color 0.3s;
 }
-.btn, [data-theme="dark"] .btn {
+
+.btn {
     background-color: var(--primary);
     color: var(--white);
     transition: background-color 0.3s, color 0.3s;
 }
-.form-control, .form-select, [data-theme="dark"] .form-control, [data-theme="dark"] .form-select {
+
+.btn:hover {
+    background-color: var(--secondary);
+    color: var(--white);
+}
+
+.form-control, .form-select {
     background-color: var(--background);
     color: var(--text);
     transition: background-color 0.3s, color 0.3s;
 }
-.table-responsive, [data-theme="dark"] .table-responsive {
+
+.table-responsive {
     background-color: var(--background);
     color: var(--text);
     transition: background-color 0.3s, color 0.3s;
 }
-.card-header, .badge, [data-theme="dark"] .card-header, [data-theme="dark"] .badge, [data-theme="dark"] {
+
+.card-header, .badge {
     background-color: var(--background);
     color: var(--text);
     transition: background-color 0.3s, color 0.3s;
 }
-       
-        .sidebar {
-            width: 280px;
-            min-height: 100vh;
-            background: linear-gradient( var(--primary),var(--secondary));
-            position: fixed;
-            left: 0;
-            top: 0;
-            z-index: 1050;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
-        }
-        .sidebar-backdrop {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
+
+.btn-custom:hover {
+    background-color: var(--secondary);
+    color: var(--white);
+}
+
+.sidebar {
+    width: 280px;
+    min-height: 100vh;
+    background: linear-gradient(var(--primary), var(--secondary));
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 1050;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.sidebar-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
             width: 100%;
             height: 100%;
             background-color: rgba(0,0,0,0.5);

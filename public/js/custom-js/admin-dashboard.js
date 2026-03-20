@@ -1,34 +1,53 @@
 
 
 document.addEventListener("DOMContentLoaded", function() {
-    const toggle = document.getElementById("themeToggle");
-    if (toggle) {
-        toggle.addEventListener("click", function() {
-            const currentTheme = document.documentElement.getAttribute("data-theme");
-            const newTheme = currentTheme === "dark" ? "light" : "dark";
-            document.documentElement.setAttribute("data-theme", newTheme);
+    const toggleBtn = document.getElementById("themeToggle");
+    const icon = toggleBtn.querySelector("i");
+    const body = document.body;
 
-            // Change icon
-            const icon = toggle.querySelector("i");
-            if (icon) {
-                icon.className = newTheme === "dark" ? "bi bi-brightness-high" : "bi bi-moon";
-            }
-        });
+    // Load saved theme
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+        icon.classList.remove('bi-moon');
+        icon.classList.add('bi-sun');
     }
+
+    toggleBtn.addEventListener("click", function() {
+        body.classList.toggle('dark-mode');
+
+        if (body.classList.contains('dark-mode')) {
+            localStorage.setItem('theme', 'dark');
+            // Change icon to sun
+            icon.classList.remove('bi-moon');
+            icon.classList.add('bi-sun');
+        } else {
+            localStorage.setItem('theme', 'light');
+            // Change icon to moon
+            icon.classList.remove('bi-sun');
+            icon.classList.add('bi-moon');
+        }
+    });
 });
 
-
-
-
-
-
-
-
-
-
-
-
-
+// Toast notification function
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white bg-${type === 'success' ? 'success' : 'danger'} border-0 position-fixed start-50 translate-middle-x mt-5`;
+    toast.style.top = '-3%'; // Center vertically
+    toast.style.left = '50%'; // Center horizontally
+    toast.style.transform = 'translate(-50%, -50%)';
+    toast.style.zIndex = 9999;
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    `;
+    document.body.appendChild(toast);
+    const bsToast = new bootstrap.Toast(toast, { delay: 4000 });
+    bsToast.show();
+    toast.addEventListener('hidden.bs.toast', () => toast.remove());
+}
 
 function showSection(sectionId, event) {
             if (event) {
@@ -112,6 +131,7 @@ function showSection(sectionId, event) {
         function hideUpdateForm() {
             document.getElementById('update-profile-form').style.display = 'none';
         }
+    
 
 
 
@@ -122,7 +142,7 @@ function showSection(sectionId, event) {
 
 
 
-
+        
 
 
 
