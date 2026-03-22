@@ -8,8 +8,6 @@ use App\Models\Department;
 
 class AdminController extends Controller
 {
-    
-
 
 
 
@@ -46,86 +44,6 @@ class AdminController extends Controller
     }
 
 
-
-
-
-
-
-
-
-    // Update admin profile
-    public function updateProfile(Request $request)
-    {
-        $request->validate([
-            'first_name' => 'required|string|max:255',
-            'last_name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . session('user')->id,
-            'phone_number' => 'nullable|string|max:20',
-            'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'password' => 'nullable|string|min:6|confirmed',
-        ]);
-
-        $user = session('user');
-
-        $user->first_name = $request->first_name;
-        $user->last_name = $request->last_name;
-        $user->email = $request->email;
-        $user->phone_number = $request->phone_number;
-
-        if ($request->hasFile('profile_image')) {
-            if ($user->profile_image && file_exists(storage_path('app/public/' . $user->profile_image))) {
-                unlink(storage_path('app/public/' . $user->profile_image));
-            }
-            $path = $request->file('profile_image')->store('profile_images', 'public');
-            $user->profile_image = $path;
-        }
-
-        if ($request->password) {
-            $user->password = Hash::make($request->password);
-        }
-
-        $user->save();
-        session(['user' => $user]);
-
-        return redirect()->back()->with('success', 'Profile updated successfully!');
-    }
-
-
-
-
-
-
-
-
-
-    // Admin dashboard showing stats and lists of patients and staff
-    public function showDashboard()
-    {
-        $patients = User::where('role', 'patient')->orderBy('created_at', 'desc')->get();
-        $staff = User::where('role', '!=', 'patient')->orderBy('created_at', 'desc')->get();
-        $departments = \App\Models\Department::withCount(['doctors'])->get();
-        return view('Dashboard.admin', [
-            'patients' => $patients,
-            'staff' => $staff,
-            'departments' => $departments,
-            'totalUsers' => User::count(),
-            'totalDoctors' => User::where('role', 'doctor')->count(),
-            'totalPatients' => $patients->count(),
-            'totalNurses' => User::where('role', 'nurse')->count(),
-        ]);
-    }
-
-
-
-
-
-
-    // Patient management
-    public function getPatients()
-    {
-        $patients = User::where('role', 'patient')->get();
-        return view('Admin.patients', compact('patients'));
-    }
 
 
 

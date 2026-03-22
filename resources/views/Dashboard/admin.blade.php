@@ -893,7 +893,7 @@
                                     <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i>Update Profile</h5>
                                 </div>
                                 <div class="card-body">
-                                    <form action="{{ route('admin-profile-update') }}" method="POST"
+                                    <form action="{{ route('user-profile-update') }}" method="POST"
                                         enctype="multipart/form-data">
                                         @csrf
                                         <div class="row">

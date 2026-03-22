@@ -49,7 +49,7 @@ public function dashboard()
         case 'nurse':
             return redirect('/nurse/dashboard');
         case 'receptionist':
-            return redirect('/reception/dashboard');
+            return redirect('/receptionist/dashboard');
         case 'patient':
             return redirect('/patient/dashboard');
         case 'lab_technician':

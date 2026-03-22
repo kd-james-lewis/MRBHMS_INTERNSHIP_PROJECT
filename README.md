@@ -169,3 +169,30 @@ password
 
 
  -->
+
+
+
+
+
+
+
+
+
+
+
+ // display receptionist dashboard with stats and patient list
+    public function showDashboard()
+    {
+        $patients = User::where('role', 'patient')->orderBy('created_at', 'desc')->get();
+        $staff = User::where('role', '!=', 'patient')->orderBy('created_at', 'desc')->get();
+        $departments = \App\Models\Department::withCount(['doctors'])->get();
+        return view('Dashboard.admin', [
+            'patients' => $patients,
+            'staff' => $staff,
+            'departments' => $departments,
+            'totalUsers' => User::count(),
+            'totalDoctors' => User::where('role', 'doctor')->count(),
+            'totalPatients' => $patients->count(),
+            'totalNurses' => User::where('role', 'nurse')->count(),
+        ]);
+    }
