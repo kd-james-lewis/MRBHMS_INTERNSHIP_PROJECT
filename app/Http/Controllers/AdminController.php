@@ -182,6 +182,34 @@ class AdminController extends Controller
         $department->delete();
         return redirect()->back()->with('success', 'Department deleted successfully.');
     }
+
+
+
+
+
+
+
+    // Patient feedback
+    public function storeFeedback(Request $request)
+    {
+        $request->validate([
+            'comment' => 'required|string|max:1000',
+            'department_id' => 'required|exists:departments,id',
+        ]);
+
+        $patient = session('user');
+        if ($patient->role !== 'patient') {
+            return response()->json(['error' => 'Unauthorized'], 403);
+        }
+
+        \App\Models\Feedback::create([
+            'patient_id' => $patient->id,
+            'department_id' => $request->department_id,
+            'comment' => $request->comment,
+        ]);
+
+        return response()->json(['success' => 'Feedback submitted successfully.']);
+    }
 }
 
 

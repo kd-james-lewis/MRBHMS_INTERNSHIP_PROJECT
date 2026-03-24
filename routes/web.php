@@ -53,9 +53,7 @@ Route::middleware('role:admin')->get('/admin/dashboard', function () {
     return view('Dashboard.admin');
 });
 
-Route::middleware('role:doctor')->get('/doctor/dashboard', function () {
-    return view('Dashboard.doctor');
-});
+Route::middleware('role:doctor')->get('/doctor/dashboard', [GeneralController::class, 'showDashboard']);
 
 Route::middleware('role:nurse')->get('/nurse/dashboard', function () {
     return view('Dashboard.nurse');
@@ -65,9 +63,10 @@ Route::middleware('role:receptionist')->get('/receptionist/dashboard', function 
     return view('Dashboard.receptionist');
 });
 
-Route::middleware('role:patient')->get('/patient/dashboard', function () {
+/* Route::middleware('role:patient')->get('/patient/dashboard', function () {
     return view('Dashboard.patient');
-});
+});*/
+Route::middleware('role:patient')->get('/patient/dashboard', [GeneralController::class, 'showPatientDashboard'])->name('patient-dashboard');
 
 Route::middleware('role:lab_technician')->get('/lab/dashboard', function () {
     return view('Dashboard.lab');
@@ -77,6 +76,15 @@ Route::middleware('role:pharmacist')->get('/pharmacy/dashboard', function () {
     return view('Dashboard.pharmacist');
 });
 
+
+
+
+
+
+// patient routes
+Route::middleware('role:patient')->group(function () {
+    Route::post('/patient/feedback/store', [AdminController::class, 'storeFeedback'])->name('patient-feedback-store');
+});
 
 
 
@@ -144,9 +152,16 @@ Route::post('/update', [GeneralController::class, 'updateProfile'])->name('user-
 // show dashboard route for all users
 Route::get('/admin/dashboard', [GeneralController::class, 'showDashboard']);
 Route::get('/receptionist/dashboard', [GeneralController::class, 'showDashboard']);
-Route::get('/doctor/dashboard', [GeneralController::class, 'showDashboard']);
-Route::get('/patient/dashboard', [GeneralController::class, 'showDashboard']);
+// Route::get('/doctor/dashboard', [GeneralController::class, 'showDashboard']); // Removed duplicate - using middleware route
+// Route::get('/patient/dashboard', [GeneralController::class, 'showDashboard']); // Removed duplicate
 Route::get('/nurse/dashboard', [GeneralController::class, 'showDashboard']);
 Route::get('/lab_technician/dashboard', [GeneralController::class, 'showDashboard']);
 Route::get('/pharmacist/dashboard', [GeneralController::class, 'showDashboard']);
+
+// Medical Record routes - accessible to all authenticated users (validation in controller)
+Route::get('/medical-record/{patientId}', [\App\Http\Controllers\MedicalRecordController::class, 'show'])->name('medical-record-show');
+Route::get('/my-medical-record', [\App\Http\Controllers\MedicalRecordController::class, 'showMyRecord'])->name('medical-record-my');
+Route::post('/medical-record/{medicalRecordId}/vital', [\App\Http\Controllers\MedicalRecordVitalController::class, 'store'])->name('medical-record-vital-store');
+Route::post('/medical-record/{medicalRecordId}/document', [\App\Http\Controllers\MedicalRecordDocumentController::class, 'store'])->name('medical-record-document-store');
+Route::get('/medical-record/document/{documentId}/download', [\App\Http\Controllers\MedicalRecordDocumentController::class, 'download'])->name('medical-record-document-download');
 

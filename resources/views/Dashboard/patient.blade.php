@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Patient Dashboard</title>
 
     <!-- Bootstrap CSS -->
@@ -153,7 +154,43 @@
                         <small class="text-muted">{{ date('l, F j, Y') }}</small>
                     </div>
 
-                  
+                    <!-- Buttons Row -->
+                    <div class="mb-4 d-flex gap-2">
+                        <a href="{{ route('medical-record-my') }}" class="btn btn-info">
+                            <i class="bi bi-file-medical me-2"></i>View My Medical Record
+                        </a>
+                        <button class="btn btn-primary" onclick="toggleFeedbackForm()">
+                            <i class="bi bi-plus-circle me-2"></i>Add a Feedback
+                        </button>
+                    </div>
+
+                    <!-- Hidden Feedback Form -->
+                    <div id="feedback-form" class="card mb-4" style="display: none;">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0">Submit Feedback</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="feedbackForm">
+                                @csrf
+                                <div class="mb-3">
+                                    <label class="form-label">Department</label>
+                                    <select class="form-select" name="department_id" required>
+                                        <option value="">Select Department</option>
+                                        @foreach($departments as $department)
+                                            <option value="{{ $department->id }}">{{ $department->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Comment</label>
+                                    <textarea class="form-control" name="comment" rows="4" placeholder="Enter your feedback..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success">Submit Feedback</button>
+                                <button type="button" class="btn btn-secondary ms-2" onclick="toggleFeedbackForm()">Cancel</button>
+                            </form>
+                        </div>
+                    </div>
+
                     <!-- Feedback Summary -->
                     <div class="row">
                         <div class="col-md-12">
@@ -163,31 +200,22 @@
                                 </div>
                                 <div class="card-body">
                                     <ul class="list-group">
-                                        <li class="list-group-item">
-                                            <strong>Noumsi Brayan:</strong> "The nurses were very kind and helpful."
-                                            <br><small class="text-muted">Cardiology - 15/03/2026</small>
-                                        </li>
-                                        <li class="list-group-item">
-                                            <strong>Nzokou Daren:</strong> "The waiting time was short and the doctor
-                                            explained everything clearly."
-                                            <br><small class="text-muted">Dental - 13/03/2026</small>
-                                        </li>
-                                        <li class="list-group-item">
-                                            <strong>Kegne darrile:</strong> "Clean environment and friendly staff."
-                                            <br><small class="text-muted">Pediatrics - 28/02/2026</small>
-                                        </li>
-                                        <li class="list-group-item">
-                                            <strong>Kamto othniel:</strong> "I appreciate the quick response during my
-                                            emergency."
-                                            <br><small class="text-muted">Emergency - 20/02/2026</small>
-                                        </li>
+                                        @if($feedbacks->count() > 0)
+                                            @foreach($feedbacks as $feedback)
+                                                <li class="list-group-item">
+                                                    <strong>{{ $feedback->patient->first_name }} {{ $feedback->patient->last_name }}:</strong> "{{ $feedback->comment }}"
+                                                    <br><small class="text-muted">{{ $feedback->department->name }} - {{ $feedback->created_at->format('d/m/Y') }}</small>
+                                                </li>
+                                            @endforeach
+                                        @else
+                                            <li class="list-group-item text-muted">No feedbacks yet.</li>
+                                        @endif
                                     </ul>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
 
 
@@ -232,7 +260,7 @@
                                                 <div class="col-12">
                                                     <div class="fw-bold fs-5" style="color: var(--secondary);">
                                                         <i class="bi bi-heart-pulse me-2"></i>
-                                                        <br><small>{{ $department->doctor_count ?? 0 }} Doctors</small>
+                                                        <br><small>{{ $department->doctors_count ?? 0 }} Doctors</small>
                                                     </div>
                                                 </div>
                                             </div>
@@ -466,6 +494,36 @@
 
 <!-- special javascript -->
 <script>
+    function toggleFeedbackForm() {
+        const form = document.getElementById('feedback-form');
+        form.style.display = form.style.display === 'none' ? 'block' : 'none';
+    }
+
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        fetch('{{ route("patient-feedback-store") }}', {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast(data.success, 'success');
+                toggleFeedbackForm();
+                location.reload(); // Refresh to show new feedback
+            } else {
+                showToast(data.error || 'Error submitting feedback', 'danger');
+            }
+        })
+        .catch(error => {
+            showToast('Error submitting feedback', 'danger');
+        });
+    });
+
     window.addEventListener('DOMContentLoaded', function () {
         @if(session('success'))
             showToast("{{ session('success') }}", 'success');

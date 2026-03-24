@@ -163,24 +163,16 @@
                                 </div>
                                 <div class="card-body">
                                     <ul class="list-group">
-                                        <li class="list-group-item">
-                                            <strong>Noumsi Brayan:</strong> "The nurses were very kind and helpful."
-                                            <br><small class="text-muted">Cardiology - 15/03/2026</small>
-                                        </li>
-                                        <li class="list-group-item">
-                                            <strong>Nzokou Daren:</strong> "The waiting time was short and the doctor
-                                            explained everything clearly."
-                                            <br><small class="text-muted">Dental - 13/03/2026</small>
-                                        </li>
-                                        <li class="list-group-item">
-                                            <strong>Kegne darrile:</strong> "Clean environment and friendly staff."
-                                            <br><small class="text-muted">Pediatrics - 28/02/2026</small>
-                                        </li>
-                                        <li class="list-group-item">
-                                            <strong>Kamto othniel:</strong> "I appreciate the quick response during my
-                                            emergency."
-                                            <br><small class="text-muted">Emergency - 20/02/2026</small>
-                                        </li>
+                                        @if($feedbacks->count() > 0)
+                                            @foreach($feedbacks as $feedback)
+                                                <li class="list-group-item">
+                                                    <strong>{{ $feedback->patient->first_name }} {{ $feedback->patient->last_name }}:</strong> "{{ $feedback->comment }}"
+                                                    <br><small class="text-muted">{{ $feedback->department->name }} - {{ $feedback->created_at->format('d/m/Y') }}</small>
+                                                </li>
+                                            @endforeach
+                                        @else
+                                            <li class="list-group-item text-muted">No feedbacks yet.</li>
+                                        @endif
                                     </ul>
                                 </div>
                             </div>
@@ -225,7 +217,7 @@
                                                 <div class="col-12">
                                                     <div class="fw-bold fs-5" style="color: var(--secondary);">
                                                         <i class="bi bi-heart-pulse me-2"></i>
-                                                        <br><small>{{ $department->doctor_count ?? 0 }} Doctors</small>
+                                                        <br><small>{{ $department->doctors_count ?? 0 }} Doctors</small>
                                                     </div>
                                                 </div>
                                             </div>
@@ -289,10 +281,7 @@
                                                         {{ $patient->created_at ? $patient->created_at->format('d/m/Y') : '' }}</span>
                                                 </div>
                                                 <div class="d-flex gap-2">
-                                                    <button class="btn btn-primary btn-sm"
-                                                        onclick="toggleEditPatientForm({{ $patient->id }})"><i
-                                                            class="bi bi-pencil-square"></i> View Medical Record</button>
-
+                                                    <a href="{{ route('medical-record-show', $patient->id) }}" class="btn btn-info btn-sm"><i class="bi bi-file-medical"></i> Medical Record</a>
                                                 </div>
                                             </div>
                                             
