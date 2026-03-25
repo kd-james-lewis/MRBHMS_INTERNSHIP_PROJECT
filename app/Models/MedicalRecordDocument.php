@@ -11,6 +11,7 @@ class MedicalRecordDocument extends Model
         'document_type',
         'title',
         'description',
+        'content',
         'file_path',
         'file_extension',
         'mime_type',

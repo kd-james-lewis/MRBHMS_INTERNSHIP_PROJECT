@@ -68,8 +68,8 @@ Route::middleware('role:receptionist')->get('/receptionist/dashboard', function 
 });*/
 Route::middleware('role:patient')->get('/patient/dashboard', [GeneralController::class, 'showPatientDashboard'])->name('patient-dashboard');
 
-Route::middleware('role:lab_technician')->get('/lab/dashboard', function () {
-    return view('Dashboard.lab');
+Route::middleware('role:lab_technician')->get('/lab_technician/dashboard', function () {
+    return view('Dashboard.lab_technician');
 });
 
 Route::middleware('role:pharmacist')->get('/pharmacy/dashboard', function () {

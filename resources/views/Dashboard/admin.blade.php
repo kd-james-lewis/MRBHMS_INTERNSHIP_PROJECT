@@ -196,8 +196,8 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
                                         <div class="icon"><i class="bi bi-calendar-check"></i></div>
-                                        <h3>23</h3>
-                                        <p class="mb-0">Today's Appointments</p>
+                                        <h3>6</h3>
+                                        <p class="mb-0">Pending Appointments</p>
                                         <small><i class="bi bi-arrow-up"></i> +8.1%</small>
                                     </div>
                                 </div>
@@ -208,8 +208,8 @@
                                 <div class="d-flex justify-content-between align-items-center">
                                     <div>
                                         <div class="icon"><i class="bi bi-clipboard-data"></i></div>
-                                        <h3>28</h3>
-                                        <p class="mb-0">Laboratory Tests Pending</p>
+                                        <h3>3</h3>
+                                        <p class="mb-0">Pending laboratory test</p>
                                         <small><i class="bi bi-arrow-up"></i> +4.2%</small>
                                     </div>
                                 </div>

@@ -11,6 +11,10 @@
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('bootstrap-icons/font/bootstrap-icons.css') }}">
     <link rel="stylesheet" href="{{ asset('css/custom-css/dashboard.css') }}">
+    
+    <!-- Quill Editor -->
+    <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
 
     <style>
         .medical-record-container {
@@ -217,7 +221,7 @@
 
 <body>
     <!-- Go Back Button -->
-    <a href="javascript:history.back()" class="go-back-btn" style="text-decoration: none;">
+    <a href="{{ route('dashboard') }}" class="go-back-btn" style="text-decoration: none;">
         <i class="bi bi-arrow-left me-2"></i>Go Back
     </a>
 
@@ -368,12 +372,22 @@
                         @if ($diagnosis->description)
                             <div class="document-description">{{ $diagnosis->description }}</div>
                         @endif
+                        @if ($diagnosis->content)
+                            <div class="document-content" style="margin-top: 10px; padding: 10px; background: #f9f9f9; border-left: 3px solid var(--primary); border-radius: 4px; font-size: 0.9rem; line-height: 1.5;">
+                                {!! substr(strip_tags($diagnosis->content), 0, 200) !!}...
+                            </div>
+                        @endif
                     </div>
                     <div class="document-actions">
-                        <a href="{{ route('medical-record-document-download', $diagnosis->id) }}" class="btn btn-sm btn-primary"
-                            title="Download">
-                            <i class="bi bi-download"></i>
-                        </a>
+                        @if ($diagnosis->file_path)
+                            <a href="{{ route('medical-record-document-download', $diagnosis->id) }}" class="btn btn-sm btn-primary" title="Download">
+                                <i class="bi bi-download"></i>
+                            </a>
+                        @else
+                            <button class="btn btn-sm btn-info view-document-btn" data-title="{{ htmlspecialchars($diagnosis->title, ENT_QUOTES, 'UTF-8') }}" data-content="{{ htmlspecialchars($diagnosis->content, ENT_QUOTES, 'UTF-8') }}" title="View Full Content">
+                                View
+                            </button>
+                        @endif
                     </div>
                 </div>
             @endforeach
@@ -385,26 +399,27 @@
 
         @if ($canAddDiagnosis)
             <button class="add-btn" onclick="toggleDiagnosisForm()">
-                <i class="bi bi-plus-circle me-2"></i>Add Diagnosis
+                Add Diagnosis
             </button>
 
-            <!-- Diagnosis Form -->
+            <!-- Diagnosis Form with Rich Text Editor Modal -->
             <div id="diagnosis-form" class="form-section">
                 <h5>Add Diagnosis</h5>
                 <form id="diagnosisFormElement">
                     @csrf
                     <input type="hidden" name="document_type" value="diagnosis">
                     <div class="form-group">
-                        <label>Title</label>
-                        <input type="text" name="title" placeholder="Diagnosis title" required>
+                        <label>Diagnosis Title</label>
+                        <input type="text" name="title" placeholder="e.g., Hypertension, Diabetes Type 2" required>
                     </div>
                     <div class="form-group">
-                        <label>Description/Notes</label>
-                        <textarea name="description" placeholder="Additional notes" rows="4"></textarea>
+                        <label>Description/Summary</label>
+                        <textarea name="description" placeholder="Brief summary of the diagnosis" rows="2" maxlength="1000"></textarea>
                     </div>
                     <div class="form-group">
-                        <label>File</label>
-                        <input type="file" name="file" accept=".txt,.pdf,.docx,.doc" required>
+                        <label>Detailed Diagnosis Notes</label>
+                        <div id="diagnosis-editor" class="quill-editor" style="height: 200px;"></div>
+                        <input type="hidden" name="content" id="diagnosis-content">
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="add-btn">Save Diagnosis</button>
@@ -416,7 +431,7 @@
 
         <!-- CONSULTATIONS SECTION -->
         <div class="section-title">
-            <i class="bi bi-chat-left-heart me-2"></i>Consultations/Notes
+            Consultations Notes
         </div>
 
         @if ($consultations && $consultations->count() > 0)
@@ -432,12 +447,22 @@
                         @if ($consultation->description)
                             <div class="document-description">{{ $consultation->description }}</div>
                         @endif
+                        @if ($consultation->content)
+                            <div class="document-content" style="margin-top: 10px; padding: 10px; background: #f9f9f9; border-left: 3px solid var(--primary); border-radius: 4px; font-size: 0.9rem; line-height: 1.5;">
+                                {!! substr(strip_tags($consultation->content), 0, 200) !!}...
+                            </div>
+                        @endif
                     </div>
                     <div class="document-actions">
-                        <a href="{{ route('medical-record-document-download', $consultation->id) }}" class="btn btn-sm btn-primary"
-                            title="Download">
-                            <i class="bi bi-download"></i>
-                        </a>
+                        @if ($consultation->file_path)
+                            <a href="{{ route('medical-record-document-download', $consultation->id) }}" class="btn btn-sm btn-primary" title="Download">
+                                <i class="bi bi-download"></i>
+                            </a>
+                        @else
+                            <button class="btn btn-sm btn-info view-document-btn" data-title="{{ htmlspecialchars($consultation->title, ENT_QUOTES, 'UTF-8') }}" data-content="{{ htmlspecialchars($consultation->content, ENT_QUOTES, 'UTF-8') }}" title="View Full Content">
+                                View
+                            </button>
+                        @endif
                     </div>
                 </div>
             @endforeach
@@ -452,23 +477,24 @@
                 <i class="bi bi-plus-circle me-2"></i>Add Consultation Note
             </button>
 
-            <!-- Consultation Form -->
+            <!-- Consultation Form with Rich Text Editor -->
             <div id="consultation-form" class="form-section">
                 <h5>Add Consultation Note</h5>
                 <form id="consultationFormElement">
                     @csrf
                     <input type="hidden" name="document_type" value="consultation">
                     <div class="form-group">
-                        <label>Title</label>
-                        <input type="text" name="title" placeholder="Consultation title" required>
+                        <label>Consultation Title</label>
+                        <input type="text" name="title" placeholder="e.g., Follow-up Consultation, Initial Assessment" required>
                     </div>
                     <div class="form-group">
-                        <label>Notes</label>
-                        <textarea name="description" placeholder="Consultation notes" rows="4"></textarea>
+                        <label>Summary</label>
+                        <textarea name="description" placeholder="Brief summary of the consultation" rows="2" maxlength="1000"></textarea>
                     </div>
                     <div class="form-group">
-                        <label>File</label>
-                        <input type="file" name="file" accept=".txt,.pdf,.docx,.doc" required>
+                        <label>Detailed Notes</label>
+                        <div id="consultation-editor" class="quill-editor" style="height: 200px;"></div>
+                        <input type="hidden" name="content" id="consultation-content">
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="add-btn">Save Consultation</button>
@@ -480,7 +506,7 @@
 
         <!-- LAB RESULTS SECTION -->
         <div class="section-title">
-            <i class="bi bi-flask me-2"></i>Lab Results & Imaging
+            Lab Results & Imaging
         </div>
 
         @if ($labResults && $labResults->count() > 0)
@@ -545,7 +571,7 @@
 
         <!-- PRESCRIPTIONS SECTION -->
         <div class="section-title">
-            <i class="bi bi-pill me-2"></i>Prescriptions
+            Prescriptions
         </div>
 
         @if ($prescriptions && $prescriptions->count() > 0)
@@ -561,12 +587,22 @@
                         @if ($prescription->description)
                             <div class="document-description">{{ $prescription->description }}</div>
                         @endif
+                        @if ($prescription->content)
+                            <div class="document-content" style="margin-top: 10px; padding: 10px; background: #f9f9f9; border-left: 3px solid var(--primary); border-radius: 4px; font-size: 0.9rem; line-height: 1.5;">
+                                {!! substr(strip_tags($prescription->content), 0, 200) !!}...
+                            </div>
+                        @endif
                     </div>
                     <div class="document-actions">
-                        <a href="{{ route('medical-record-document-download', $prescription->id) }}" class="btn btn-sm btn-primary"
-                            title="Download">
-                            <i class="bi bi-download"></i>
-                        </a>
+                        @if ($prescription->file_path)
+                            <a href="{{ route('medical-record-document-download', $prescription->id) }}" class="btn btn-sm btn-primary" title="Download">
+                                <i class="bi bi-download"></i>
+                            </a>
+                        @else
+                            <button class="btn btn-sm btn-info view-document-btn" data-title="{{ htmlspecialchars($prescription->title, ENT_QUOTES, 'UTF-8') }}" data-content="{{ htmlspecialchars($prescription->content, ENT_QUOTES, 'UTF-8') }}" title="View Full Content">
+                                View
+                            </button>
+                        @endif
                     </div>
                 </div>
             @endforeach
@@ -581,7 +617,7 @@
                 <i class="bi bi-plus-circle me-2"></i>Add Prescription
             </button>
 
-            <!-- Prescription Form -->
+            <!-- Prescription Form with Rich Text Editor -->
             <div id="prescription-form" class="form-section">
                 <h5>Add Prescription</h5>
                 <form id="prescriptionFormElement">
@@ -592,12 +628,13 @@
                         <input type="text" name="title" placeholder="e.g., Amoxicillin 500mg" required>
                     </div>
                     <div class="form-group">
-                        <label>Dosage & Instructions</label>
-                        <textarea name="description" placeholder="e.g., Take 1 tablet three times daily for 7 days" rows="4"></textarea>
+                        <label>Quick Notes</label>
+                        <textarea name="description" placeholder="Brief notes about the prescription" rows="2" maxlength="1000"></textarea>
                     </div>
                     <div class="form-group">
-                        <label>File</label>
-                        <input type="file" name="file" accept=".txt,.pdf,.docx,.doc" required>
+                        <label>Dosage & Instructions</label>
+                        <div id="prescription-editor" class="quill-editor" style="height: 200px;"></div>
+                        <input type="hidden" name="content" id="prescription-content">
                     </div>
                     <div class="form-actions">
                         <button type="submit" class="add-btn">Save Prescription</button>
@@ -612,6 +649,27 @@
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
     <script>
         const medicalRecordId = {{ $medicalRecord->id }};
+
+        // Initialize Quill editors
+        const quillOptions = {
+            theme: 'snow',
+            modules: {
+                toolbar: [
+                    [{ header: [1, 2, 3, false] }],
+                    ['bold', 'italic', 'underline', 'strike'],
+                    ['blockquote', 'code-block'],
+                    [{ list: 'ordered' }, { list: 'bullet' }],
+                    [{ indent: '-1' }, { indent: '+1' }],
+                    [{ align: [] }],
+                    ['link', 'image'],
+                    ['clean']
+                ]
+            }
+        };
+
+        const diagnosisQuill = new Quill('#diagnosis-editor', quillOptions);
+        const consultationQuill = new Quill('#consultation-editor', quillOptions);
+        const prescriptionQuill = new Quill('#prescription-editor', quillOptions);
 
         // Toggle form visibility
         function toggleVitalsForm() {
@@ -634,33 +692,145 @@
             document.getElementById('prescription-form').classList.toggle('active');
         }
 
+        // View document content in modal
+        function viewDocumentContent(title, content) {
+            // Decode HTML entities
+            function decodeHtml(html) {
+                const txt = document.createElement("textarea");
+                txt.innerHTML = html;
+                return txt.value;
+            }
+            const decodedContent = decodeHtml(content);
+
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+            `;
+
+            const modalContent = document.createElement('div');
+            modalContent.style.cssText = `
+                background: white;
+                border-radius: 8px;
+                width: 90%;
+                max-width: 800px;
+                max-height: 90vh;
+                overflow-y: auto;
+                padding: 20px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            `;
+
+            modalContent.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h4>${title}</h4>
+                    <button id="close-document-modal" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+                </div>
+                <div id="document-content" style="line-height: 1.8; color: #333;"></div>
+            `;
+
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+
+            // Set the decoded content
+            document.getElementById('document-content').innerHTML = decodedContent;
+
+            document.getElementById('close-document-modal').addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        }
+
+        // Attach event listeners to document view buttons
+        document.querySelectorAll('.view-document-btn').forEach(function(button) {
+            button.addEventListener('click', function () {
+                const title = this.dataset.title || 'Document';
+                const content = this.dataset.content || 'No content available';
+                viewDocumentContent(title, content);
+            });
+        });
+
         // Form submission handlers
-        document.getElementById('vitalsFormElement').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            await submitForm(this, `/medical-record/${medicalRecordId}/vital`);
-        });
+        const vitalsForm = document.getElementById('vitalsFormElement');
+        if (vitalsForm) {
+            vitalsForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await submitForm(this, `/medical-record/${medicalRecordId}/vital`);
+            });
+        }
 
-        document.getElementById('diagnosisFormElement').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            await submitDocument(this, `/medical-record/${medicalRecordId}/document`);
-        });
+        const diagnosisForm = document.getElementById('diagnosisFormElement');
+        if (diagnosisForm) {
+            diagnosisForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const editorContent = diagnosisQuill.root.innerHTML.trim();
+                if (diagnosisQuill.getText().trim().length < 10) {
+                    showToast('Please enter detailed diagnosis information (at least 10 characters)', 'warning');
+                    return;
+                }
+                document.getElementById('diagnosis-content').value = editorContent;
+                await submitDocument(this, `/medical-record/${medicalRecordId}/document`);
+            });
+        }
 
-        document.getElementById('consultationFormElement').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            await submitDocument(this, `/medical-record/${medicalRecordId}/document`);
-        });
+        const consultationForm = document.getElementById('consultationFormElement');
+        if (consultationForm) {
+            consultationForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const editorContent = consultationQuill.root.innerHTML.trim();
+                if (consultationQuill.getText().trim().length < 10) {
+                    showToast('Please enter detailed consultation notes (at least 10 characters)', 'warning');
+                    return;
+                }
+                document.getElementById('consultation-content').value = editorContent;
+                await submitDocument(this, `/medical-record/${medicalRecordId}/document`);
+            });
+        }
 
-        document.getElementById('labResultFormElement').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            await submitDocument(this, `/medical-record/${medicalRecordId}/document`);
-        });
+        const labResultForm = document.getElementById('labResultFormElement');
+        if (labResultForm) {
+            labResultForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                await submitDocument(this, `/medical-record/${medicalRecordId}/document`);
+            });
+        }
 
-        document.getElementById('prescriptionFormElement').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            await submitDocument(this, `/medical-record/${medicalRecordId}/document`);
-        });
+        const prescriptionForm = document.getElementById('prescriptionFormElement');
+        if (prescriptionForm) {
+            prescriptionForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const editorContent = prescriptionQuill.root.innerHTML.trim();
+                if (prescriptionQuill.getText().trim().length < 10) {
+                    showToast('Please enter dosage and instructions (at least 10 characters)', 'warning');
+                    return;
+                }
+                document.getElementById('prescription-content').value = editorContent;
+                await submitDocument(this, `/medical-record/${medicalRecordId}/document`);
+            });
+        }
 
         // Submit vital signs
+        async function parseJsonSafe(response) {
+            const text = await response.text();
+            try {
+                return text ? JSON.parse(text) : {};
+            } catch (e) {
+                return { error: text || 'Unexpected server response (non-JSON)' };
+            }
+        }
+
         async function submitForm(form, url) {
             const formData = new FormData(form);
             try {
@@ -671,7 +841,7 @@
                     },
                     body: formData,
                 });
-                const data = await response.json();
+                const data = await parseJsonSafe(response);
                 if (response.ok) {
                     showToast('Vital signs saved successfully!', 'success');
                     form.reset();
@@ -684,7 +854,7 @@
             }
         }
 
-        // Submit document
+        // Submit document (for file uploads and rich text documents)
         async function submitDocument(form, url) {
             const formData = new FormData(form);
             try {
@@ -695,13 +865,17 @@
                     },
                     body: formData,
                 });
-                const data = await response.json();
+                const data = await parseJsonSafe(response);
                 if (response.ok) {
-                    showToast('Document uploaded successfully!', 'success');
+                    showToast('Document saved successfully!', 'success');
                     form.reset();
+                    // Reset quill editors after save
+                    diagnosisQuill && diagnosisQuill.setContents([{ insert: '\n' }]);
+                    consultationQuill && consultationQuill.setContents([{ insert: '\n' }]);
+                    prescriptionQuill && prescriptionQuill.setContents([{ insert: '\n' }]);
                     setTimeout(() => location.reload(), 1500);
                 } else {
-                    showToast(data.error || 'Error uploading document', 'danger');
+                    showToast(data.error || 'Error saving document', 'danger');
                 }
             } catch (error) {
                 showToast('Error: ' + error.message, 'danger');
@@ -710,8 +884,26 @@
 
         // Toast notification
         function showToast(message, type = 'info') {
-            // Simple toast - you can enhance this with a toast library
-            alert(message);
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : type === 'danger' ? '#dc3545' : type === 'warning' ? '#ffc107' : '#17a2b8'};
+                color: ${type === 'warning' ? '#333' : 'white'};
+                padding: 15px 20px;
+                border-radius: 5px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+                z-index: 10000;
+                max-width: 300px;
+                word-wrap: break-word;
+            `;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                document.body.removeChild(toast);
+            }, 4000);
         }
     </script>
 </body>

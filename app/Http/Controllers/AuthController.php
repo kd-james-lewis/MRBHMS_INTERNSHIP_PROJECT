@@ -53,7 +53,7 @@ public function dashboard()
         case 'patient':
             return redirect('/patient/dashboard');
         case 'lab_technician':
-            return redirect('/lab/dashboard');
+            return redirect('/lab_technician/dashboard');
         case 'pharmacist':
             return redirect('/pharmacy/dashboard');
     }
