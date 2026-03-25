@@ -202,6 +202,10 @@
             <div id="department" class="content-section">
                                 
                 <div class="container-fluid">
+                    <div class="container-fluid">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="bi bi-hospital me-2"></i>Departments</h2>
+                    </div>
 
                     <!-- Departments Grid -->
                     <div class="row">

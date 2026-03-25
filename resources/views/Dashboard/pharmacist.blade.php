@@ -237,11 +237,9 @@
             <div id="department" class="content-section">
 
                 <div class="container-fluid">
+                    <div class="container-fluid">
                     <div class="d-flex justify-content-between align-items-center mb-4">
-                        <h2><i class="bi bi-hospital me-2"></i>Department Management</h2>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addDepartmentModal">
-                            <i class="bi bi-plus me-2"></i>Add Department
-                        </button>
+                        <h2><i class="bi bi-hospital me-2"></i>Departments</h2>
                     </div>
 
                     <!-- Departments Grid -->

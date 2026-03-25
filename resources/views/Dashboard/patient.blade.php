@@ -244,6 +244,9 @@
             <div id="department" class="content-section">
                                 
                 <div class="container-fluid">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2><i class="bi bi-hospital me-2"></i>Departments</h2>
+                    </div>
                     
 
                     <!-- Departments Grid -->
@@ -265,16 +268,6 @@
                                                 </div>
                                             </div>
                                             <p class="card-text">{{ $department->description ?? 'No description available.' }}</p>
-                                            <div class="d-flex justify-content-between">
-                                                <!-- Edit Department Button -->
-                                                <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editDepartmentModal-{{ $department->id }}">Edit</button>
-                                                <!-- Delete Department Form -->
-                                                <form action="{{ route('admin-departments-delete', $department->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this department?');">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
-                                                </form>
-                                            </div>
                                         </div>
                                     </div>
                                 </div>
