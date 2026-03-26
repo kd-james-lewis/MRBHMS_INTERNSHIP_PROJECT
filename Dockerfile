@@ -15,6 +15,9 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --ignore-pl
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 RUN chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
+# Increase PHP memory limit directly in the config
+RUN echo "memory_limit=512M" > /usr/local/etc/php/conf.d/memory-limit.ini
+
 # 5. Set Environment Variables for Render
 ENV WEBROOT /var/www/html/public
 ENV APP_ENV production
