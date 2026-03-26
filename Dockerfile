@@ -19,3 +19,11 @@ ENV APP_DEBUG false
 # 6. Fix permissions and setup scripts
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 RUN chmod +x /var/www/html/scripts/00-laravel-deploy.sh
+
+# ... (rest of your Dockerfile above)
+
+# Make the script executable
+RUN chmod +x /var/www/html/scripts/00-laravel-deploy.sh
+
+# This specific image (richarvey) looks for this variable to run startup tasks
+ENV RUN_SCRIPTS=1
