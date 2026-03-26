@@ -1,5 +1,5 @@
 # 1. Use the PHP 8.4 version of the image
-FROM richarvey/nginx-php-fpm:php84-latest
+FROM richarvey/nginx-php-fpm:php83-latest
 
 # 2. Set the working directory
 WORKDIR /var/www/html
