@@ -1,24 +1,19 @@
 FROM richarvey/nginx-php-fpm:latest
 
-# Copy your code into the server
 COPY . .
 
 # Image Configuration
 ENV WEBROOT /var/www/html/public
-ENV PHP_ERRORS_STDERR 1
 ENV RUN_SCRIPTS 1
-ENV REAL_IP_HEADER 1
+ENV SKIP_COMPOSER 1 
+# ^ This tells the image NOT to run composer during the build to avoid the error.
 
 # Laravel Configuration
 ENV APP_ENV production
 ENV APP_DEBUG false
-ENV LOG_CHANNEL stderr
 ENV COMPOSER_ALLOW_SUPERUSER 1
 
-# Install dependencies
-RUN composer install --no-dev --optimize-autoloader
-
-# Give permissions to Laravel folders
+# Give permissions
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
 CMD ["/start.sh"]
