@@ -27,3 +27,6 @@ ENV PORT 80
 
 # 7. Make the deployment script executable
 RUN chmod +x /var/www/html/scripts/00-laravel-deploy.sh
+
+# 8. Tell the container which script to run on startup
+ENTRYPOINT ["/var/www/html/scripts/00-laravel-deploy.sh"]
