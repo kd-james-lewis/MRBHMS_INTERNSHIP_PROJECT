@@ -1,3 +1,6 @@
+[variables]
+    PHP_VERSION = "8.4"
+
 [phases.setup]
 nixPkgs = [
     "php84", 
@@ -17,7 +20,7 @@ nixPkgs = [
 
 [phases.build]
 cmds = [
-  "composer install --no-dev --optimize-autoloader",
+  "composer install --no-dev --optimize-autoloader --ignore-platform-reqs",
   "npm install",
   "npm run build"
 ]
