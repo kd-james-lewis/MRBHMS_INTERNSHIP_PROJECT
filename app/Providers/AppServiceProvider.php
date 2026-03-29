@@ -20,5 +20,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         \App\Models\User::observe(\App\Observers\UserObserver::class);
+
+
+        // Force HTTPS in production to fix the broken styling
+        if (config('app.env') === 'production') {
+            URL::forceScheme('https');
+        }
+        
     }
 }
