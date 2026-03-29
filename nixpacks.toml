@@ -12,7 +12,7 @@ nixPkgs = [
     "php82Extensions.bcmath",
     "php82Extensions.gd",
     "nodejs_22",
-    "composer"
+    "php82Packages.composer"
 ]
 
 [phases.build]
