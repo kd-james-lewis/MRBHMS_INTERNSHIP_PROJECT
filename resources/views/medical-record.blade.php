@@ -311,40 +311,7 @@
             </div>
         @endif
 
-        <!-- LAB RESULTS SECTION -->
-        <div class="section-title">
-            Lab Results & Imaging
-        </div>
-
-        @if ($labResults && $labResults->count() > 0)
-            @foreach ($labResults as $result)
-                <div class="document-item">
-                    <div class="document-info">
-                        <div class="document-title">{{ $result->title }}</div>
-                        <div class="document-meta">
-                            <i class="bi bi-calendar me-2"></i>{{ $result->created_at->format('d/m/Y H:i') }}
-                            <i class="bi bi-person ms-3 me-2"></i>{{ $result->creator->first_name }}
-                            {{ $result->creator->last_name }}
-                            <span class="ms-3 badge bg-info">{{ strtoupper($result->file_extension) }}</span>
-                        </div>
-                        @if ($result->description)
-                            <div class="document-description">{{ $result->description }}</div>
-                        @endif
-                    </div>
-                    <div class="document-actions">
-                        <a href="{{ route('medical-record-document-download', $result->id) }}" class="btn btn-sm btn-primary"
-                            title="Download">
-                            <i class="bi bi-download"></i>
-                        </a>
-                    </div>
-                </div>
-            @endforeach
-        @else
-            <div class="no-data">
-                <i class="bi bi-exclamation-circle me-2"></i>No lab results or imaging yet.
-            </div>
-        @endif
-
+        
         @if ($canUploadLabResult)
             <button class="add-btn" onclick="toggleLabResultForm()">
                 <i class="bi bi-plus-circle me-2"></i>Upload Lab Result/Imaging
