@@ -258,11 +258,47 @@
 
             <div id="patients" class="content-section">
                 <div class="container-fluid">
-                    <h2><i class="bi bi-calendar-check me-2"></i>Test Request</h2>
-                    <div class="alert alert-info">
-                        <h4>Test Request Section</h4>
-                        <p>This section will contain test request functionality.</p>
-                    </div>
+                    <h2><i class="bi bi-people me-2"></i>Patients - Lab Test Requests</h2>
+                    
+                    @if(isset($patients) && count($patients) > 0)
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead style="background-color: var(--primary); color: white;">
+                                    <tr>
+                                        <th><i class="bi bi-person me-2"></i>Patient Name</th>
+                                        <th><i class="bi bi-envelope me-2"></i>Email</th>
+                                        <th><i class="bi bi-telephone me-2"></i>Phone</th>
+                                        <th style="text-align: center;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($patients as $patient)
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="{{ $patient->profile_image ? asset('storage/' . $patient->profile_image) : asset('images/logo4.png') }}" 
+                                                         alt="Profile" style="width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; object-fit: cover;">
+                                                    <span>{{ $patient->first_name }} {{ $patient->last_name }}</span>
+                                                </div>
+                                            </td>
+                                            <td>{{ $patient->email }}</td>
+                                            <td>{{ $patient->phone_number ?? 'N/A' }}</td>
+                                            <td style="text-align: center;">
+                                                <a href="{{ route('medical-record-show', $patient->id) }}" class="btn btn-sm btn-primary">
+                                                    <i class="bi bi-file-earmark-medical me-1"></i>View Medical Record
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>
+                            <strong>No patients found in the system.</strong>
+                        </div>
+                    @endif
                 </div>
             </div>
 

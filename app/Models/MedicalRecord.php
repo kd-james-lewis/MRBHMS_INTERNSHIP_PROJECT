@@ -71,4 +71,12 @@ class MedicalRecord extends Model
     {
         return $this->documents()->where('document_type', 'prescription')->latest();
     }
+
+    /**
+     * Get lab tests for the medical record.
+     */
+    public function labTests()
+    {
+        return $this->hasMany(LabTest::class);
+    }
 }

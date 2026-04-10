@@ -376,6 +376,86 @@
             </div>
         @endif
 
+        <!-- LAB TEST REQUESTS SECTION -->
+        <div class="section-title">
+            <i class="bi bi-flask me-2"></i>Lab Test Requests
+        </div>
+
+        @if ($labTests && $labTests->count() > 0)
+            @foreach ($labTests as $labTest)
+                <div class="document-item">
+                    <div class="document-info">
+                        <div class="document-title">
+                            {{ $labTest->description }}
+                            <span class="badge ms-2" style="background-color: {{ $labTest->status === 'pending' ? '#FFC107' : '#28A745' }};">
+                                {{ ucfirst($labTest->status) }}
+                            </span>
+                        </div>
+                        <div class="document-meta">
+                            <i class="bi bi-calendar me-2"></i>{{ $labTest->created_at->format('d/m/Y H:i') }}
+                            <i class="bi bi-person ms-3 me-2"></i>{{ $labTest->doctor->first_name }}
+                            {{ $labTest->doctor->last_name }} (Doctor)
+                        </div>
+                    </div>
+                    <div class="document-actions">
+                        @if ($labTest->status === 'completed' && $labTest->file_path)
+                            <a href="{{ route('lab-test-download', $labTest->id) }}" class="btn btn-sm btn-primary" title="Download Result">
+                                <i class="bi bi-download"></i>
+                            </a>
+                        @elseif ($labTest->status === 'pending' && $canUploadLabTestResult)
+                            <button class="btn btn-sm btn-warning" onclick="toggleLabTestUploadForm({{ $labTest->id }})">
+                                <i class="bi bi-cloud-upload me-1"></i>Upload Result
+                            </button>
+                        @endif
+                    </div>
+                </div>
+
+                @if ($labTest->status === 'pending' && $canUploadLabTestResult)
+                    <!-- Lab Test Upload Form -->
+                    <div id="lab-test-upload-form-{{ $labTest->id }}" class="form-section">
+                        <h5>Upload Lab Test Result</h5>
+                        <form class="lab-test-upload-form" data-lab-test-id="{{ $labTest->id }}">
+                            @csrf
+                            <div class="form-group">
+                                <label>Upload Result File (PDF or Image)</label>
+                                <input type="file" name="file" accept=".pdf,.jpg,.jpeg,.png,.gif" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="add-btn">Upload Document</button>
+                                <button type="button" class="add-btn btn-cancel" onclick="toggleLabTestUploadForm({{ $labTest->id }})">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                @endif
+            @endforeach
+        @else
+            <div class="no-data">
+                <i class="bi bi-exclamation-circle me-2"></i>No lab test requests yet.
+            </div>
+        @endif
+
+        @if ($canCreateLabTest)
+            <button class="add-btn" onclick="toggleLabTestRequestForm()">
+                <i class="bi bi-plus-circle me-2"></i>Request Lab Test
+            </button>
+
+            <!-- Lab Test Request Form -->
+            <div id="lab-test-request-form" class="form-section">
+                <h5>Request Lab Test</h5>
+                <form id="labTestRequestFormElement">
+                    @csrf
+                    <div class="form-group">
+                        <label>Test Description *</label>
+                        <textarea name="description" placeholder="Describe the lab test you want to request (e.g., Blood Test, X-Ray, Ultrasound)" required minlength="10" maxlength="1000" rows="4"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="add-btn">Submit Request</button>
+                        <button type="button" class="add-btn btn-cancel" onclick="toggleLabTestRequestForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        @endif
+
         <!-- PRESCRIPTIONS SECTION -->
         <div class="section-title">
             Prescriptions
@@ -688,6 +768,80 @@
                 showToast('Error: ' + error.message, 'danger');
             }
         }
+
+        // Lab Test Request Toggle
+        function toggleLabTestRequestForm() {
+            const form = document.getElementById('lab-test-request-form');
+            if (form) {
+                form.classList.toggle('active');
+            }
+        }
+
+        // Lab Test Upload Form Toggle
+        function toggleLabTestUploadForm(labTestId) {
+            const form = document.getElementById(`lab-test-upload-form-${labTestId}`);
+            if (form) {
+                form.classList.toggle('active');
+            }
+        }
+
+        // Lab Test Request Form Submission
+        const labTestRequestForm = document.getElementById('labTestRequestFormElement');
+        if (labTestRequestForm) {
+            labTestRequestForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const formData = new FormData(this);
+                try {
+                    const response = await fetch(`/medical-record/${medicalRecordId}/lab-test`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        },
+                        body: formData,
+                    });
+                    const data = await parseJsonSafe(response);
+                    if (response.ok) {
+                        showToast('Lab test request submitted successfully!', 'success');
+                        this.reset();
+                        document.getElementById('lab-test-request-form').classList.remove('active');
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        showToast(data.error || 'Error submitting lab test request', 'danger');
+                    }
+                } catch (error) {
+                    showToast('Error: ' + error.message, 'danger');
+                }
+            });
+        }
+
+        // Lab Test Upload Form Submission
+        document.querySelectorAll('.lab-test-upload-form').forEach(function(form) {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const labTestId = this.dataset.labTestId;
+                const formData = new FormData(this);
+                try {
+                    const response = await fetch(`/lab-test/${labTestId}/upload`, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        },
+                        body: formData,
+                    });
+                    const data = await parseJsonSafe(response);
+                    if (response.ok) {
+                        showToast('Lab test result uploaded successfully!', 'success');
+                        this.reset();
+                        document.getElementById(`lab-test-upload-form-${labTestId}`).classList.remove('active');
+                        setTimeout(() => location.reload(), 1500);
+                    } else {
+                        showToast(data.error || 'Error uploading lab test result', 'danger');
+                    }
+                } catch (error) {
+                    showToast('Error: ' + error.message, 'danger');
+                }
+            });
+        });
 
         // Toast notification
         function showToast(message, type = 'info') {

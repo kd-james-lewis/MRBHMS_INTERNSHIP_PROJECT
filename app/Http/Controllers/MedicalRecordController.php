@@ -39,6 +39,7 @@ class MedicalRecordController extends Controller
         $consultations = $medicalRecord->consultations()->get();
         $labResults = $medicalRecord->labResults()->get();
         $prescriptions = $medicalRecord->prescriptions()->get();
+        $labTests = $medicalRecord->labTests()->latest()->get();
 
         // Determine if current user can edit vitals
         $canEditVitals = $loggedInUser->id === $patientId || $loggedInUser->role === 'nurse';
@@ -48,6 +49,8 @@ class MedicalRecordController extends Controller
         $canAddConsultation = $loggedInUser->role === 'doctor';
         $canUploadLabResult = $loggedInUser->role === 'lab_technician';
         $canAddPrescription = $loggedInUser->role === 'doctor';
+        $canCreateLabTest = $loggedInUser->role === 'doctor';
+        $canUploadLabTestResult = $loggedInUser->role === 'lab_technician';
 
         return view('medical-record', compact(
             'patient',
@@ -57,11 +60,14 @@ class MedicalRecordController extends Controller
             'consultations',
             'labResults',
             'prescriptions',
+            'labTests',
             'canEditVitals',
             'canAddDiagnosis',
             'canAddConsultation',
             'canUploadLabResult',
-            'canAddPrescription'
+            'canAddPrescription',
+            'canCreateLabTest',
+            'canUploadLabTestResult'
         ));
     }
 

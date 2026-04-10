@@ -68,13 +68,9 @@ Route::middleware('role:receptionist')->get('/receptionist/dashboard', function 
 });*/
 Route::middleware('role:patient')->get('/patient/dashboard', [GeneralController::class, 'showPatientDashboard'])->name('patient-dashboard');
 
-Route::middleware('role:lab_technician')->get('/lab_technician/dashboard', function () {
-    return view('Dashboard.lab_technician');
-});
+Route::middleware('role:lab_technician')->get('/lab_technician/dashboard', [GeneralController::class, 'showDashboard']);
 
-Route::middleware('role:pharmacist')->get('/pharmacy/dashboard', function () {
-    return view('Dashboard.pharmacist');
-});
+Route::middleware('role:pharmacist')->get('/pharmacy/dashboard', [GeneralController::class, 'showDashboard']);
 
 
 
@@ -164,4 +160,12 @@ Route::get('/my-medical-record', [\App\Http\Controllers\MedicalRecordController:
 Route::post('/medical-record/{medicalRecordId}/vital', [\App\Http\Controllers\MedicalRecordVitalController::class, 'store'])->name('medical-record-vital-store');
 Route::post('/medical-record/{medicalRecordId}/document', [\App\Http\Controllers\MedicalRecordDocumentController::class, 'store'])->name('medical-record-document-store');
 Route::get('/medical-record/document/{documentId}/download', [\App\Http\Controllers\MedicalRecordDocumentController::class, 'download'])->name('medical-record-document-download');
+
+// Lab Test routes
+Route::post('/medical-record/{medicalRecordId}/lab-test', [\App\Http\Controllers\LabTestController::class, 'storeRequest'])->name('lab-test-store-request');
+Route::post('/lab-test/{labTestId}/upload', [\App\Http\Controllers\LabTestController::class, 'uploadResult'])->name('lab-test-upload-result');
+Route::get('/lab-test/{labTestId}/download', [\App\Http\Controllers\LabTestController::class, 'download'])->name('lab-test-download');
+Route::get('/medical-record/{medicalRecordId}/lab-tests', [\App\Http\Controllers\LabTestController::class, 'getLabTests'])->name('lab-tests-get');
+Route::get('/patient/{patientId}/lab-tests/pending', [\App\Http\Controllers\LabTestController::class, 'getPendingLabTests'])->name('lab-tests-pending');
+
 

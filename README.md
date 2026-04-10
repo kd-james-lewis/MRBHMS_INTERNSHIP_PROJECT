@@ -262,3 +262,19 @@ public function definition(): array
             'remember_token' => Str::random(10),
         ];
     }
+
+
+
+
+
+php artisan migrate --force --no-interaction && php artisan config:cache && php artisan route:cache && php -S 0.0.0.0:$PORT -t public
+
+
+
+
+https://mrbhmsinternshipproject-production.up.railway.app/
+
+
+
+
+// php artisan db:seed --class=AdminUserSeeder --force
